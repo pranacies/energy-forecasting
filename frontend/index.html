@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Forecast Platform | Smart Energy Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Energy<span>Forecast</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#gamification">Gamification</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Energy Planner</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Energy Consumption Dashboard</h2>
+                <div class="view-toggle">
+                    <button class="toggle-btn active" data-view="household">🏠 Household</button>
+                    <button class="toggle-btn" data-view="grid">⚡ Grid Level</button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-info">
+                        <h3 id="currentConsumption">0</h3>
+                        <p>Current Consumption (kWh)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <h3 id="forecastedUsage">0</h3>
+                        <p>Forecasted Usage (kWh)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="accuracy">0<span>%</span></h3>
+                        <p>Prediction Accuracy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h3 id="points">0</h3>
+                        <p>Energy Points</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Consumption vs Forecast</h3>
+                        <div class="chart-controls">
+                            <button class="chart-period active" data-period="week">Week</button>
+                            <button class="chart-period" data-period="month">Month</button>
+                            <button class="chart-period" data-period="year">Year</button>
+                        </div>
+                    </div>
+                    <canvas id="mainChart" height="300"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Regional Comparison</h3>
+                    <canvas id="regionalChart" height="300"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Input Section -->
+        <section class="data-input-section">
+            <h2><i class="fas fa-database"></i> Live Data Input</h2>
+            <div class="input-container">
+                <div class="input-group">
+                    <label><i class="fas fa-calendar"></i> Date</label>
+                    <input type="date" id="dataDate" class="input-field">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Region</label>
+                    <select id="region" class="input-field">
+                        <option value="north">Northern Region</option>
+                        <option value="south">Southern Region</option>
+                        <option value="east">Eastern Region</option>
+                        <option value="west">Western Region</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-bolt"></i> Consumption (kWh)</label>
+                    <input type="number" id="consumption" class="input-field" placeholder="Enter consumption">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-temperature-high"></i> Temperature (°C)</label>
+                    <input type="number" id="temperature" class="input-field" placeholder="Enter temperature">
+                </div>
+                <button id="generateBtn" class="btn-primary">
+                    <i class="fas fa-chart-line"></i> Generate Forecast
+                </button>
+                <button id="fetchLiveBtn" class="btn-secondary">
+                    <i class="fas fa-cloud-download-alt"></i> Fetch Live Data
+                </button>
+            </div>
+        </section>
+
+        <!-- Analytics Dashboard -->
+        <section id="analytics" class="section">
+            <h2><i class="fas fa-chart-pie"></i> Analytics Dashboard</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Prediction Accuracy Trend</h3>
+                    <canvas id="accuracyTrendChart" height="250"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Consumption Patterns</h3>
+                    <canvas id="patternChart" height="250"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Peak Hours Analysis</h3>
+                    <canvas id="peakHoursChart" height="250"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Savings Impact</h3>
+                    <canvas id="savingsChart" height="250"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gamification Section -->
+        <section id="gamification" class="section">
+            <h2><i class="fas fa-gamepad"></i> Energy Savings Game</h2>
+            <div class="gamification-container">
+                <div class="badges-container">
+                    <h3>Your Achievements</h3>
+                    <div class="badges-grid" id="badgesGrid">
+                        <div class="badge locked">
+                            <i class="fas fa-seedling"></i>
+                            <span>Eco Beginner</span>
+                            <small>Save 50 kWh</small>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-leaf"></i>
+                            <span>Energy Saver</span>
+                            <small>Save 200 kWh</small>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-medal"></i>
+                            <span>Power Master</span>
+                            <small>Save 500 kWh</small>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-trophy"></i>
+                            <span>Conservation Hero</span>
+                            <small>Save 1000 kWh</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="challenge-container">
+                    <h3>Weekly Challenge</h3>
+                    <div class="challenge-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <p>Reduce your energy consumption by 15% this week!</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="challengeProgress" style="width: 0%"></div>
+                        </div>
+                        <span id="challengeStatus">0% completed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2><i class="fas fa-info-circle"></i> About This Platform</h2>
+            <div class="about-content">
+                <p>This energy consumption forecasting platform uses advanced machine learning algorithms to predict energy usage patterns based on historical data, weather conditions, and consumption trends. The platform is designed for:</p>
+                <ul>
+                    <li>🏠 Households to optimize energy usage and reduce bills</li>
+                    <li>⚡ Grid operators for load balancing and capacity planning</li>
+                    <li>📊 Energy planners and educators for analytics and insights</li>
+                    <li>🎮 Gamified learning to encourage energy conservation</li>
+                </ul>
+                <p><strong>Data Sources:</strong> Integration with government energy databases, weather APIs, and real-time consumption monitoring systems.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Energy Forecast Platform | Powered by AI & Machine Learning</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
